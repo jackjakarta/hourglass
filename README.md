@@ -219,16 +219,6 @@ want the history gone too. Tracked jobs still call `hourglass exec`, so before
 uninstalling, delete them or turn **Track runs** off for each one in the
 editor.
 
-## Releasing
-
-Push a version tag. GitHub Actions builds every platform and publishes the
-release that `install.sh` downloads:
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
-
 `./build.sh 0.1.0` builds the same archives locally.
 
 ## License
