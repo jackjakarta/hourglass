@@ -19,7 +19,7 @@ timeline, linting, notifications and a safety net for every edit.
 - **Timeline.** See the next 24 hours or 7 days at a glance, with warnings when too many jobs start in the same minute.
 - **Notifications.** Get a desktop notification or a webhook POST when a job fails (or recovers).
 - **Coexists with `crontab -e`.** Lines hourglass doesn't manage are preserved byte for byte, and its own lines are readable and hand-editable.
-- Command palette (`ctrl+k`), mouse support, three themes, `NO_COLOR`, and a single static binary.
+- Command palette (`ctrl+k`), mouse support, eleven themes, `NO_COLOR`, and a single static binary.
 
 ## Install
 
@@ -141,7 +141,8 @@ Every key is optional.
 
 ```toml
 # ~/.config/hourglass/config.toml
-theme = "nightshift"            # nightshift | daybreak | mono
+theme = "nightshift"            # nightshift | daybreak | catppuccin | dracula | everforest | gruvbox
+                                # nord | rose-pine | solarized | tokyo-night | mono
 
 [ui]
 default_sort         = "next"   # next | name | crontab

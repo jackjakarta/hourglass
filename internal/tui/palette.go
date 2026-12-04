@@ -3,7 +3,6 @@ package tui
 import (
 	"fmt"
 	"sort"
-	"strings"
 
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
@@ -181,7 +180,7 @@ func (m Model) paletteItems() []paletteAction {
 			if name == m.th.Name {
 				continue
 			}
-			out = append(out, act("Theme: "+strings.ToUpper(name[:1])+name[1:], none, func(m Model) (tea.Model, tea.Cmd) {
+			out = append(out, act("Theme: "+theme.Title(name), none, func(m Model) (tea.Model, tea.Cmd) {
 				m.themeName = name
 				m.applyTheme()
 				m.toast(components.ToastInfo, theme.GlyphInfo, "Theme: "+name+" (set theme in config.toml to keep it)")
