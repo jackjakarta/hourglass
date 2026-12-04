@@ -80,8 +80,23 @@ const (
 const (
 	ThemeNightshift = "nightshift"
 	ThemeDaybreak   = "daybreak"
+	ThemeCatppuccin = "catppuccin"
+	ThemeDracula    = "dracula"
+	ThemeEverforest = "everforest"
+	ThemeGruvbox    = "gruvbox"
+	ThemeNord       = "nord"
+	ThemeRosePine   = "rose-pine"
+	ThemeSolarized  = "solarized"
+	ThemeTokyoNight = "tokyo-night"
 	ThemeMono       = "mono"
 )
+
+// Themes are the valid theme names. They must match tui/theme.Names, which
+// this package can't import; a test there keeps the two in sync.
+var Themes = []string{
+	ThemeNightshift, ThemeDaybreak, ThemeCatppuccin, ThemeDracula, ThemeEverforest,
+	ThemeGruvbox, ThemeNord, ThemeRosePine, ThemeSolarized, ThemeTokyoNight, ThemeMono,
+}
 
 // Duration is a time.Duration written as "1h30m"; "" means none.
 type Duration time.Duration
@@ -158,7 +173,7 @@ func (c Config) validate() error {
 		}
 		problems = append(problems, fmt.Sprintf("%s must be one of %s, not %q", key, strings.Join(allowed, ", "), v))
 	}
-	oneOf("theme", c.Theme, ThemeNightshift, ThemeDaybreak, ThemeMono)
+	oneOf("theme", c.Theme, Themes...)
 	oneOf("ui.week_starts", c.UI.WeekStarts, "monday", "sunday")
 	oneOf("ui.default_sort", c.UI.DefaultSort, "next", "name", "crontab")
 	oneOf("runs.mail_output", c.Runs.MailOutput, MailNever, MailOnFailure, MailAlways)

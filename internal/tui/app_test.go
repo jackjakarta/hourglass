@@ -527,3 +527,12 @@ func TestPaletteSwitchesTheme(t *testing.T) {
 		t.Errorf("theme = %s", m.th.Name)
 	}
 }
+
+func TestPaletteSwitchesToTitledTheme(t *testing.T) {
+	hs := start(t, "realistic_mixed", 120, 30)
+	hs.keys("ctrl+k", "theme tokyo", "enter")
+	hs.waitFor("Theme: tokyo-night")
+	if m := hs.final(); m.th.Name != "tokyo-night" {
+		t.Errorf("theme = %s", m.th.Name)
+	}
+}
